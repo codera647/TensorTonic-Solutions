@@ -1,13 +1,7 @@
 import numpy as np
 
-
 def matrix_transpose(A: list) -> np.ndarray:
-    matrixA = np.array(A)
-    rows, cols = matrixA.shape
-    matrixB = np.empty((cols, rows), dtype=matrixA.dtype)
-    
-    for r in range(rows):
-        for c in range(cols):
-            matrixB[c, r] = matrixA[r, c]
-            
-    return matrixB
+    if not A or not A[0]:
+        return np.empty((0, 0))
+    rows, cols = len(A), len(A[0])
+    return np.array([[A[r][c] for r in range(rows)] for c in range(cols)])
